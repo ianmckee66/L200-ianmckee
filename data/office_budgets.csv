@@ -1,0 +1,4 @@
+office_id,office_name,quarter,budget_usd,per_person_cap_usd
+austin,NimbusTech Austin Hub,2026-Q3,500.00,50.00
+seattle,NimbusTech Seattle Hub,2026-Q3,500.00,50.00
+london,NimbusTech London Hub,2026-Q3,500.00,50.00

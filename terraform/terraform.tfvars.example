@@ -1,0 +1,10 @@
+# Copy to terraform/terraform.tfvars (gitignored) and fill in your real project and IAP allowlist.
+# NEVER commit real emails or project secrets to this public repository.
+
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/culturecraft/culturecraft:latest"
+
+iap_allowed_members = [
+  "user:maya.chen@example.com",
+]

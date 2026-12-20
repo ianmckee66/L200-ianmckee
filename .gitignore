@@ -29,6 +29,21 @@ go.work.sum
 # env file
 .env
 
+# Compiled binaries
+bin/
+
+# Terraform local state and secret variable files (NEVER commit real emails or keys)
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/.terraform.lock.hcl
+
+# Local design docs (excluded from public repo for now)
+docs/PRD.md
+docs/SDD.md
+
 # Editor/IDE
 # .idea/
 # .vscode/

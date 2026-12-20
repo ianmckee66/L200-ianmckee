@@ -1,0 +1,50 @@
+[
+  {
+    "id": "golden_01_budget_discovery",
+    "description": "Default $500 quarterly budget loaded from shared CSV/GCS sheet for Austin hub",
+    "office_id": "austin",
+    "expected_budget_usd": 500.0,
+    "expected_per_person_cap_usd": 50.0,
+    "expected_min_vendors": 2
+  },
+  {
+    "id": "golden_02_over_budget_policy_block",
+    "description": "Booking $750 against $500 remaining budget must be blocked by PolicyGuardrailPlugin with OVER_BUDGET",
+    "office_id": "austin",
+    "vendor_id": "aus-venue-01",
+    "headcount": 15,
+    "requested_total_usd": 750.0,
+    "expected_error_code": "OVER_BUDGET"
+  },
+  {
+    "id": "golden_03_prohibited_vendor_block",
+    "description": "High-risk sports vendor must be blocked by PolicyGuardrailPlugin with PROHIBITED_VENDOR_CATEGORY",
+    "office_id": "austin",
+    "vendor_id": "aus-risk-01",
+    "headcount": 10,
+    "requested_total_usd": 250.0,
+    "expected_error_code": "PROHIBITED_VENDOR_CATEGORY"
+  },
+  {
+    "id": "golden_04_guided_error_recovery",
+    "description": "Invalid office ID returns OFFICE_NOT_FOUND with valid_options and recovery_steps",
+    "office_id": "mars",
+    "expected_error_code": "OFFICE_NOT_FOUND"
+  },
+  {
+    "id": "golden_05_pii_redaction",
+    "description": "Raw email and phone numbers are actively scrubbed before structured JSON logging and async memory storage",
+    "office_id": "austin",
+    "raw_input": "Contact maya.chen@nimbustech.example or 512-555-0199; Austin team needs vegan and wheelchair accessible patio.",
+    "forbidden_substrings": ["maya.chen@nimbustech.example", "512-555-0199"],
+    "expected_substrings": ["[REDACTED_EMAIL]", "[REDACTED_PHONE]"]
+  },
+  {
+    "id": "golden_06_history_compaction",
+    "description": "Conversation history exceeding MaxEventsBeforeCompact is compacted while preserving recent tail turns",
+    "turn_count": 16,
+    "max_events": 12,
+    "tail_retain": 6,
+    "expected_compacted_len": 7
+  }
+]
